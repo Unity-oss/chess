@@ -94,3 +94,18 @@ if capturable:
         print(f"{piece.split('_')[1]} at {pos}")
 else:
     print("\nNo black pieces can be captured.")
+
+
+
+
+# Assumptions and my Thought Processes
+
+# 1. i will use only the pawn and the rook no other pieces
+# 2. The board has columns a-h and rows 1-8
+# 3. The user will place only 1 white piece
+# 4. at least one black piece is required
+# 5. duplicates are not allowed only 1 piece per square
+# 6. pawns can only capture diagonally forward by one square
+# 7. Rooks can capture in sttraight lines untill blocked by another piece
+# 8. only the white piece is capturing black pieces
+# 9. The program can stop if user types done and has input atleast 1 black piece
