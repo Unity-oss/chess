@@ -52,3 +52,45 @@ while True:
 
     except ValueError:
         print("Please use the format: piece position (e.g., pawn d6)")
+
+
+for pos, piece in board.items():
+    if piece.startswith("white_"):
+        white_pos = pos
+        white_piece = piece.split("_")[1]
+        break
+
+capturable = []
+
+col = columns.index(white_pos[0])
+row = rows.index(white_pos[1])
+
+if white_piece == "pawn":
+    for dc in [-1, 1]:  
+        new_col_index = col + dc
+        new_row_index = row + 1
+        if 0 <= new_col_index < 8 and 0 <= new_row_index < 8:
+            new_pos = columns[new_col_index] + rows[new_row_index]
+            if new_pos in board and board[new_pos].startswith("black_"):
+                capturable.append((board[new_pos], new_pos))
+
+elif white_piece == "rook":
+    directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    for dc, dr in directions:
+        c, r = col, row
+        while True:
+            c += dc
+            r += dr
+            if not (0 <= c < 8 and 0 <= r < 8):
+                break
+            pos_check = columns[c] + rows[r]
+            if pos_check in board:
+                if board[pos_check].startswith("black_"):
+                    capturable.append((board[pos_check], pos_check))
+                break  
+if capturable:
+    print("\nCapturable black pieces:")
+    for piece, pos in capturable:
+        print(f"{piece.split('_')[1]} at {pos}")
+else:
+    print("\nNo black pieces can be captured.")
